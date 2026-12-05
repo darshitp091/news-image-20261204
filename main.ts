@@ -548,10 +548,22 @@ const STORIES: Story[] = [
     icon: iconBoat,
   },
   {
+    tag: 'WORLD · MARKETS',
+    lines: ['AI STOCKS SLIDE', 'KOSPI -5%, NASDAQ -2.4%'],
+    accent: RED,
+    icon: iconChart,
+  },
+  {
     tag: 'OCEANIA · AUSTRALIA',
     lines: ['SYDNEY 41.7°C; TOTAL', 'FIRE BANS DECLARED'],
     accent: GREEN,
     icon: iconHeat,
+  },
+  {
+    tag: 'ASIA · HONG KONG',
+    lines: ['LIFE TERMS FOR THREE', 'OVER CHOI MURDER'],
+    accent: AMBER,
+    icon: iconGavel,
   },
 ];
 
@@ -577,10 +589,10 @@ function drawLead(c: Canvas, top: number, height: number): void {
 
   const textX = iconX + iconSize + 30;
   drawText(c, LEAD.tag, textX, top + 16, 2, [242, 140, 132], 2);
-  let lineY = top + 42;
+  let lineY = top + 38;
   for (const line of LEAD.lines) {
     drawText(c, line, textX, lineY, 4, PAPER);
-    lineY += 36;
+    lineY += 34;
   }
   const subtitle = wrap('PILOT RESCUED BY A DRONE BOAT; TANKERS ON EDGE', SIZE - MARGIN - textX - 24, 2);
   let subY = lineY + 8;
@@ -597,11 +609,11 @@ function drawCard(c: Canvas, story: Story, x: number, y: number, w: number, h: n
   const iconSize = 30;
   story.icon(c, x + w - iconSize - 16, y + 8, iconSize);
 
-  drawText(c, story.tag, x + 28, y + 11, 2, story.accent, 1);
-  let lineY = y + 35;
+  drawText(c, story.tag, x + 28, y + 9, 2, story.accent, 1);
+  let lineY = y + 31;
   for (const line of story.lines.slice(0, 2)) {
     drawText(c, line, x + 28, lineY, 3, PAPER);
-    lineY += 27;
+    lineY += 26;
   }
 }
 
@@ -610,26 +622,20 @@ function drawPicture(): Canvas {
   drawHeader(c);
 
   const leadTop = 118;
-  const leadHeight = 150;
+  const leadHeight = 132;
   drawLead(c, leadTop, leadHeight);
 
-  const gridTop = leadTop + leadHeight + 10;
-  const gap = 8;
+  const gridTop = leadTop + leadHeight + 8;
+  const gap = 6;
   const cardWidth = (SIZE - MARGIN * 2 - gap) / 2;
-  const cardHeight = 104;
+  const cardHeight = 96;
   STORIES.forEach((story, i) => {
     const column = i % 2;
     const row = Math.floor(i / 2);
     drawCard(c, story, MARGIN + column * (cardWidth + gap), gridTop + row * (cardHeight + gap), cardWidth, cardHeight);
   });
 
-  const also = [
-    'ALSO ON THE DAY · MARKETS: AI STOCKS SLIDE, KOSPI -5.0% NASDAQ -2.4%',
-    'SHIVELUCH ASH TO 10 KM · HONG KONG LIFE TERMS · TRUMP PERMITTING LAW',
-  ];
-  also.forEach((line, i) => drawText(c, line, MARGIN, 954 + i * 16, 2, [150, 166, 190], 1));
-
-  drawCentred(c, 'SOURCES: AP · REUTERS · BBC · NEWS.MAKE.FUN', SIZE / 2, SIZE - 28, 2, [92, 106, 126], 2);
+  drawCentred(c, 'SOURCES: AP · REUTERS · BBC · NEWS.MAKE.FUN', SIZE / 2, SIZE - 26, 2, [92, 106, 126], 2);
   return c;
 }
 
