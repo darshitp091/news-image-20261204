@@ -203,6 +203,7 @@ const GLYPH_PIXELS: Record<string, number[]> = {
   '?': [0x0e, 0x11, 0x01, 0x02, 0x04, 0x00, 0x04],
   '+': [0x00, 0x04, 0x04, 0x1f, 0x04, 0x04, 0x00],
   '°': [0x0c, 0x12, 0x12, 0x0c, 0x00, 0x00, 0x00],
+  '$': [0x04, 0x0f, 0x14, 0x0e, 0x05, 0x1e, 0x04],
   '·': [0x00, 0x00, 0x0c, 0x0c, 0x00, 0x00, 0x00],
   '=': [0x00, 0x00, 0x1f, 0x00, 0x1f, 0x00, 0x00],
   '&': [0x0c, 0x12, 0x14, 0x08, 0x15, 0x12, 0x0d],
@@ -386,6 +387,68 @@ function iconBoat(c: Canvas, x: number, y: number, s: number): void {
   }
 }
 
+function iconTrain(c: Canvas, x: number, y: number, s: number): void {
+  c.roundRect(x + s * 0.16, y + s * 0.12, s * 0.68, s * 0.54, s * 0.12, [176, 190, 210]);
+  c.rect(x + s * 0.26, y + s * 0.24, s * 0.2, s * 0.16, INK);
+  c.rect(x + s * 0.54, y + s * 0.24, s * 0.2, s * 0.16, INK);
+  c.circle(x + s * 0.32, y + s * 0.78, s * 0.08, VIOLET);
+  c.circle(x + s * 0.68, y + s * 0.78, s * 0.08, VIOLET);
+  c.stroke(x + s * 0.2, y + s * 0.92, x + s * 0.8, y + s * 0.92, 3, [110, 124, 146]);
+}
+
+/** A medical cross and a heartbeat: a hospital, on the day its oxygen ran short. */
+function iconPulse(c: Canvas, x: number, y: number, s: number): void {
+  c.rect(x + s * 0.2, y + s * 0.06, s * 0.16, s * 0.42, CYAN);
+  c.rect(x + s * 0.05, y + s * 0.18, s * 0.46, s * 0.16, CYAN);
+  const beats = [
+    [0.04, 0.78],
+    [0.28, 0.78],
+    [0.4, 0.52],
+    [0.54, 0.96],
+    [0.68, 0.78],
+    [0.98, 0.78],
+  ];
+  for (let i = 0; i + 1 < beats.length; i += 1) {
+    const a = beats[i] as number[];
+    const b = beats[i + 1] as number[];
+    c.stroke(x + (a[0] as number) * s, y + (a[1] as number) * s, x + (b[0] as number) * s, y + (b[1] as number) * s, 3, CYAN);
+  }
+}
+
+/** A roadblock: crossed timbers on a base, what a blocked street looks like from a distance. */
+function iconBarrier(c: Canvas, x: number, y: number, s: number): void {
+  c.stroke(x + s * 0.16, y + s * 0.1, x + s * 0.62, y + s * 0.7, 7, RED);
+  c.stroke(x + s * 0.62, y + s * 0.1, x + s * 0.16, y + s * 0.7, 7, RED);
+  c.rect(x + s * 0.1, y + s * 0.74, s * 0.58, s * 0.1, RED);
+  c.rect(x + s * 0.72, y + s * 0.2, s * 0.18, s * 0.64, [120, 134, 156]);
+}
+
+/** An arrow climbing: a rate lifted, a price index on the way up. */
+function iconArrowUp(c: Canvas, x: number, y: number, s: number): void {
+  c.poly(
+    [
+      [x + s * 0.5, y + s * 0.04],
+      [x + s * 0.84, y + s * 0.42],
+      [x + s * 0.62, y + s * 0.42],
+      [x + s * 0.62, y + s * 0.66],
+      [x + s * 0.38, y + s * 0.66],
+      [x + s * 0.38, y + s * 0.42],
+      [x + s * 0.16, y + s * 0.42],
+    ],
+    AMBER,
+  );
+  c.rect(x + s * 0.38, y + s * 0.72, s * 0.24, s * 0.07, AMBER);
+  c.rect(x + s * 0.38, y + s * 0.85, s * 0.24, s * 0.07, AMBER);
+}
+
+/** A gavel and its block: a courtroom, on a day of sentences. */
+function iconGavel(c: Canvas, x: number, y: number, s: number): void {
+  c.roundRect(x + s * 0.1, y + s * 0.18, s * 0.5, s * 0.26, 4, [186, 200, 220]);
+  c.rect(x + s * 0.32, y + s * 0.44, s * 0.1, s * 0.3, [186, 200, 220]);
+  c.rect(x + s * 0.06, y + s * 0.8, s * 0.6, s * 0.1, [120, 134, 156]);
+  c.stroke(x + s * 0.7, y + s * 0.2, x + s * 0.9, y + s * 0.5, 3, AMBER);
+}
+
 function iconHeat(c: Canvas, x: number, y: number, s: number): void {
   const cx = x + s * 0.36;
   const cy = y + s * 0.42;
@@ -420,37 +483,73 @@ const LEAD: Story = {
 const STORIES: Story[] = [
   {
     tag: 'EUROPE · UKRAINE',
-    lines: ['KYIV MOURNS 13 KILLED', 'IN RUSSIAN STRIKES'],
+    lines: ['KYIV MOURNS 13', 'KILLED IN STRIKES'],
     accent: CYAN,
     icon: iconCandle,
   },
   {
+    tag: 'EUROPE · RUSSIA',
+    lines: ['5 DIE AT SAROV', 'NUCLEAR CENTRE'],
+    accent: CYAN,
+    icon: iconTrefoil,
+  },
+  {
+    tag: 'EUROPE · ITALY',
+    lines: ['GENERAL STRIKE', 'HALTS TRAINS, FLIGHTS'],
+    accent: CYAN,
+    icon: iconTrain,
+  },
+  {
+    tag: 'MIDDLE EAST · GAZA',
+    lines: ['GAZA HOSPITALS LOSE', 'OXYGEN AS FUEL ENDS'],
+    accent: RED,
+    icon: iconPulse,
+  },
+  {
+    tag: 'MIDDLE EAST · LEBANON',
+    lines: ['BEIRUT ROADS BLOCKED', 'OVER DISARMING'],
+    accent: RED,
+    icon: iconBarrier,
+  },
+  {
     tag: 'ASIA · INDONESIA',
-    lines: ['PAPUA RIOTS KILL 62', '11,000 DISPLACED'],
+    lines: ['PAPUA RIOTS KILL 62,', '11,000 DISPLACED'],
     accent: AMBER,
     icon: iconFlame,
   },
   {
-    tag: 'EUROPE · RUSSIA',
-    lines: ['FIVE DIE IN BLAST AT', 'SAROV NUCLEAR CENTRE'],
+    tag: 'ASIA · INDIA',
+    lines: ['RBI HIKES RATE', 'TO 6.00% ON PRICES'],
     accent: AMBER,
-    icon: iconTrefoil,
+    icon: iconArrowUp,
   },
   {
-    tag: 'WORLD · MARKETS',
-    lines: ['AI STOCK ROUT', 'FROM SEOUL TO NEW YORK', 'KOSPI -5% NASDAQ -2.4%'],
-    accent: RED,
+    tag: 'ASIA · SOUTH KOREA',
+    lines: ["YOON'S SENTENCE CUT", 'TO 23 YEARS'],
+    accent: AMBER,
+    icon: iconGavel,
+  },
+  {
+    tag: 'AMERICAS · USA',
+    lines: ['US PAYROLLS FALL 6,000', 'JOBLESS RATE 4.0%'],
+    accent: VIOLET,
     icon: iconChart,
   },
   {
-    tag: 'AFRICA · MIGRATION',
-    lines: ['SENEGAL BOAT CAPSIZES', 'OVER 100 MISSING'],
+    tag: 'AMERICAS · USA',
+    lines: ['BOLTON SENTENCED TO', 'SIX MONTHS, $2M FINE'],
     accent: VIOLET,
+    icon: iconGavel,
+  },
+  {
+    tag: 'AFRICA · MEDITERRANEAN',
+    lines: ['TWO BOATS: 23 DEAD OFF', 'TUNISIA, 100 MISSING'],
+    accent: GREEN,
     icon: iconBoat,
   },
   {
     tag: 'OCEANIA · AUSTRALIA',
-    lines: ['SYDNEY HITS 41.7°C', 'FIRE BANS AS HEAT SOARS'],
+    lines: ['SYDNEY 41.7°C; TOTAL', 'FIRE BANS DECLARED'],
     accent: GREEN,
     icon: iconHeat,
   },
@@ -471,20 +570,20 @@ function drawLead(c: Canvas, top: number, height: number): void {
   c.roundRect(MARGIN, top, SIZE - MARGIN * 2, height, 20, CARD);
   c.roundRect(MARGIN + 14, top + 20, 7, height - 40, 3, LEAD.accent);
 
-  const iconSize = 132;
-  const iconX = MARGIN + 36;
+  const iconSize = 104;
+  const iconX = MARGIN + 26;
   const iconY = top + (height - iconSize) / 2;
   LEAD.icon(c, iconX, iconY, iconSize);
 
-  const textX = iconX + iconSize + 36;
-  drawText(c, LEAD.tag, textX, top + 26, 2, LEAD.accent === RED ? [242, 140, 132] : MUTED, 2);
-  let lineY = top + 58;
+  const textX = iconX + iconSize + 30;
+  drawText(c, LEAD.tag, textX, top + 16, 2, [242, 140, 132], 2);
+  let lineY = top + 42;
   for (const line of LEAD.lines) {
-    drawText(c, line, textX, lineY, 5, PAPER);
-    lineY += 44;
+    drawText(c, line, textX, lineY, 4, PAPER);
+    lineY += 36;
   }
-  const subtitle = wrap('PILOT RESCUED BY A DRONE BOAT; OIL CHOKEPOINT ON EDGE', SIZE - MARGIN - textX - 24, 2);
-  let subY = lineY + 6;
+  const subtitle = wrap('PILOT RESCUED BY A DRONE BOAT; TANKERS ON EDGE', SIZE - MARGIN - textX - 24, 2);
+  let subY = lineY + 8;
   for (const line of subtitle) {
     drawText(c, line, textX, subY, 2, MUTED, 1);
     subY += 20;
@@ -492,17 +591,17 @@ function drawLead(c: Canvas, top: number, height: number): void {
 }
 
 function drawCard(c: Canvas, story: Story, x: number, y: number, w: number, h: number): void {
-  c.roundRect(x, y, w, h, 16, CARD);
-  c.roundRect(x + 12, y + 16, 6, h - 32, 3, story.accent);
+  c.roundRect(x, y, w, h, 14, CARD);
+  c.roundRect(x + 12, y + 14, 5, h - 28, 2, story.accent);
 
-  const iconSize = 52;
-  story.icon(c, x + w - iconSize - 20, y + 12, iconSize);
+  const iconSize = 30;
+  story.icon(c, x + w - iconSize - 16, y + 8, iconSize);
 
-  drawText(c, story.tag, x + 30, y + 20, 2, MUTED, 1);
-  let lineY = y + 70;
-  for (const line of story.lines.slice(0, 3)) {
-    drawText(c, line, x + 30, lineY, 3, PAPER);
-    lineY += 32;
+  drawText(c, story.tag, x + 28, y + 11, 2, story.accent, 1);
+  let lineY = y + 35;
+  for (const line of story.lines.slice(0, 2)) {
+    drawText(c, line, x + 28, lineY, 3, PAPER);
+    lineY += 27;
   }
 }
 
@@ -510,21 +609,27 @@ function drawPicture(): Canvas {
   const c = new Canvas(SIZE, SIZE, INK);
   drawHeader(c);
 
-  const leadTop = 148;
-  const leadHeight = 240;
+  const leadTop = 118;
+  const leadHeight = 150;
   drawLead(c, leadTop, leadHeight);
 
-  const gridTop = leadTop + leadHeight + 22;
-  const gap = 16;
+  const gridTop = leadTop + leadHeight + 10;
+  const gap = 8;
   const cardWidth = (SIZE - MARGIN * 2 - gap) / 2;
-  const cardHeight = 180;
+  const cardHeight = 104;
   STORIES.forEach((story, i) => {
     const column = i % 2;
     const row = Math.floor(i / 2);
     drawCard(c, story, MARGIN + column * (cardWidth + gap), gridTop + row * (cardHeight + gap), cardWidth, cardHeight);
   });
 
-  drawCentred(c, 'SOURCES: AP · REUTERS · BBC · NEWS.MAKE.FUN', SIZE / 2, SIZE - 26, 2, [92, 106, 126], 2);
+  const also = [
+    'ALSO ON THE DAY · MARKETS: AI STOCKS SLIDE, KOSPI -5.0% NASDAQ -2.4%',
+    'SHIVELUCH ASH TO 10 KM · HONG KONG LIFE TERMS · TRUMP PERMITTING LAW',
+  ];
+  also.forEach((line, i) => drawText(c, line, MARGIN, 954 + i * 16, 2, [150, 166, 190], 1));
+
+  drawCentred(c, 'SOURCES: AP · REUTERS · BBC · NEWS.MAKE.FUN', SIZE / 2, SIZE - 28, 2, [92, 106, 126], 2);
   return c;
 }
 
