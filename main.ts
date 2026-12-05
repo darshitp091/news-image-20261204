@@ -565,6 +565,18 @@ const STORIES: Story[] = [
     accent: AMBER,
     icon: iconGavel,
   },
+  {
+    tag: 'ASIA · KAMCHATKA',
+    lines: ['SHIVELUCH ERUPTS,', 'ASH TO 10 KM'],
+    accent: AMBER,
+    icon: iconHeat,
+  },
+  {
+    tag: 'AMERICAS · USA',
+    lines: ['TRUMP SIGNS PERMITTING', 'LAW, PLANS KEYSTONE XL'],
+    accent: VIOLET,
+    icon: iconBarrier,
+  },
 ];
 
 function drawHeader(c: Canvas): void {
@@ -582,20 +594,20 @@ function drawLead(c: Canvas, top: number, height: number): void {
   c.roundRect(MARGIN, top, SIZE - MARGIN * 2, height, 20, CARD);
   c.roundRect(MARGIN + 14, top + 20, 7, height - 40, 3, LEAD.accent);
 
-  const iconSize = 104;
-  const iconX = MARGIN + 26;
+  const iconSize = 88;
+  const iconX = MARGIN + 30;
   const iconY = top + (height - iconSize) / 2;
   LEAD.icon(c, iconX, iconY, iconSize);
 
   const textX = iconX + iconSize + 30;
-  drawText(c, LEAD.tag, textX, top + 16, 2, [242, 140, 132], 2);
-  let lineY = top + 38;
+  drawText(c, LEAD.tag, textX, top + 12, 2, [242, 140, 132], 2);
+  let lineY = top + 34;
   for (const line of LEAD.lines) {
     drawText(c, line, textX, lineY, 4, PAPER);
     lineY += 34;
   }
   const subtitle = wrap('PILOT RESCUED BY A DRONE BOAT; TANKERS ON EDGE', SIZE - MARGIN - textX - 24, 2);
-  let subY = lineY + 8;
+  let subY = lineY + 4;
   for (const line of subtitle) {
     drawText(c, line, textX, subY, 2, MUTED, 1);
     subY += 20;
@@ -609,8 +621,8 @@ function drawCard(c: Canvas, story: Story, x: number, y: number, w: number, h: n
   const iconSize = 30;
   story.icon(c, x + w - iconSize - 16, y + 8, iconSize);
 
-  drawText(c, story.tag, x + 28, y + 9, 2, story.accent, 1);
-  let lineY = y + 31;
+  drawText(c, story.tag, x + 28, y + 7, 2, story.accent, 1);
+  let lineY = y + 27;
   for (const line of story.lines.slice(0, 2)) {
     drawText(c, line, x + 28, lineY, 3, PAPER);
     lineY += 26;
@@ -622,13 +634,13 @@ function drawPicture(): Canvas {
   drawHeader(c);
 
   const leadTop = 118;
-  const leadHeight = 132;
+  const leadHeight = 116;
   drawLead(c, leadTop, leadHeight);
 
   const gridTop = leadTop + leadHeight + 8;
   const gap = 6;
   const cardWidth = (SIZE - MARGIN * 2 - gap) / 2;
-  const cardHeight = 96;
+  const cardHeight = 88;
   STORIES.forEach((story, i) => {
     const column = i % 2;
     const row = Math.floor(i / 2);
