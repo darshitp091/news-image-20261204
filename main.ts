@@ -483,97 +483,109 @@ const LEAD: Story = {
 const STORIES: Story[] = [
   {
     tag: 'EUROPE · UKRAINE',
-    lines: ['KYIV MOURNS 13', 'KILLED IN STRIKES'],
+    lines: ['KYIV MOURNS 13', 'KILLED IN TWO DAYS', 'OF RUSSIAN STRIKES'],
     accent: CYAN,
     icon: iconCandle,
   },
   {
     tag: 'EUROPE · RUSSIA',
-    lines: ['5 DIE AT SAROV', 'NUCLEAR CENTRE'],
+    lines: ['5 DIE AT SAROV', 'NUCLEAR CENTRE', 'IN AN ACCIDENT'],
     accent: CYAN,
     icon: iconTrefoil,
   },
   {
     tag: 'EUROPE · ITALY',
-    lines: ['GENERAL STRIKE', 'HALTS TRAINS, FLIGHTS'],
+    lines: ['24-HOUR STRIKE', 'HALTS TRAINS AND', 'FLIGHTS NATIONWIDE'],
     accent: CYAN,
     icon: iconTrain,
   },
   {
+    tag: 'EUROPE · AUSTRIA',
+    lines: ['MILITARY SERVICE', 'EXTENDED TO', 'NINE MONTHS'],
+    accent: CYAN,
+    icon: iconBarrier,
+  },
+  {
     tag: 'MIDDLE EAST · GAZA',
-    lines: ['GAZA HOSPITALS LOSE', 'OXYGEN AS FUEL ENDS'],
+    lines: ['HOSPITALS CUT', 'OXYGEN AS FUEL', 'RUNS SHORT'],
     accent: RED,
     icon: iconPulse,
   },
   {
-    tag: 'MIDDLE EAST · LEBANON',
-    lines: ['BEIRUT ROADS BLOCKED', 'OVER DISARMING'],
+    tag: 'LEBANON · BEIRUT',
+    lines: ['BEIRUT ROADS', 'BLOCKED OVER', 'HEZBOLLAH ARMS'],
     accent: RED,
     icon: iconBarrier,
   },
   {
     tag: 'ASIA · INDONESIA',
-    lines: ['PAPUA RIOTS KILL 62,', '11,000 DISPLACED'],
+    lines: ['PAPUA RIOTS KILL', '62; 11,000 FLEE', 'THE VIOLENCE'],
     accent: AMBER,
     icon: iconFlame,
   },
   {
     tag: 'ASIA · INDIA',
-    lines: ['RBI HIKES RATE', 'TO 6.00% ON PRICES'],
+    lines: ['RBI HIKES RATE', 'TO 6.00% AS', 'INFLATION BITES'],
     accent: AMBER,
     icon: iconArrowUp,
   },
   {
     tag: 'ASIA · SOUTH KOREA',
-    lines: ["YOON'S SENTENCE CUT", 'TO 23 YEARS'],
+    lines: ["YOON'S SENTENCE", 'CUT TO 23 YEARS'],
+    accent: AMBER,
+    icon: iconGavel,
+  },
+  {
+    tag: 'ASIA · HONG KONG',
+    lines: ['LIFE TERMS FOR', 'THREE OVER CHOI', 'MURDER'],
     accent: AMBER,
     icon: iconGavel,
   },
   {
     tag: 'AMERICAS · USA',
-    lines: ['US PAYROLLS FALL 6,000', 'JOBLESS RATE 4.0%'],
+    lines: ['PAYROLLS FALL', '6,000; JOBLESS', 'RATE 4.0%'],
     accent: VIOLET,
     icon: iconChart,
   },
   {
     tag: 'AMERICAS · USA',
-    lines: ['BOLTON SENTENCED TO', 'SIX MONTHS, $2M FINE'],
+    lines: ['BOLTON GETS SIX', 'MONTHS AND A', '$2M FINE'],
     accent: VIOLET,
     icon: iconGavel,
   },
   {
-    tag: 'AFRICA · MEDITERRANEAN',
-    lines: ['TWO BOATS: 23 DEAD OFF', 'TUNISIA, 100 MISSING'],
+    tag: 'AMERICAS · CUBA',
+    lines: ['PLANE DROPS', 'LEAFLETS OVER', 'HAVANA'],
+    accent: VIOLET,
+    icon: iconJet,
+  },
+  {
+    tag: 'AFRICA · AT SEA',
+    lines: ['23 DROWN OFF', 'TUNISIA; 100', 'MISSING AT SEA'],
     accent: GREEN,
     icon: iconBoat,
   },
   {
     tag: 'WORLD · MARKETS',
-    lines: ['AI STOCKS SLIDE', 'KOSPI -5%, NASDAQ -2.4%'],
+    lines: ['AI STOCKS SLIDE:', 'KOSPI -5%,', 'NASDAQ -2.4%'],
     accent: RED,
     icon: iconChart,
   },
   {
-    tag: 'OCEANIA · AUSTRALIA',
-    lines: ['SYDNEY 41.7°C; TOTAL', 'FIRE BANS DECLARED'],
+    tag: 'OCEANIA · SYDNEY',
+    lines: ['SYDNEY HITS', '41.7°C; FIRE BANS', 'DECLARED'],
     accent: GREEN,
     icon: iconHeat,
   },
   {
-    tag: 'ASIA · HONG KONG',
-    lines: ['LIFE TERMS FOR THREE', 'OVER CHOI MURDER'],
-    accent: AMBER,
-    icon: iconGavel,
-  },
-  {
     tag: 'ASIA · KAMCHATKA',
-    lines: ['SHIVELUCH ERUPTS,', 'ASH TO 10 KM'],
+    lines: ['SHIVELUCH ASH', 'REACHES 10 KM'],
     accent: AMBER,
     icon: iconHeat,
   },
   {
     tag: 'AMERICAS · USA',
-    lines: ['TRUMP SIGNS PERMITTING', 'LAW, PLANS KEYSTONE XL'],
+    lines: ['TRUMP SIGNS', 'PERMITTING LAW,', 'EYES KEYSTONE XL'],
     accent: VIOLET,
     icon: iconBarrier,
   },
@@ -607,7 +619,7 @@ function drawLead(c: Canvas, top: number, height: number): void {
     lineY += 34;
   }
   const subtitle = wrap('PILOT RESCUED BY A DRONE BOAT; TANKERS ON EDGE', SIZE - MARGIN - textX - 24, 2);
-  let subY = lineY + 4;
+  let subY = lineY + 2;
   for (const line of subtitle) {
     drawText(c, line, textX, subY, 2, MUTED, 1);
     subY += 20;
@@ -618,14 +630,14 @@ function drawCard(c: Canvas, story: Story, x: number, y: number, w: number, h: n
   c.roundRect(x, y, w, h, 14, CARD);
   c.roundRect(x + 12, y + 14, 5, h - 28, 2, story.accent);
 
-  const iconSize = 30;
-  story.icon(c, x + w - iconSize - 16, y + 8, iconSize);
+  const iconSize = 24;
+  story.icon(c, x + w - iconSize - 14, y + 6, iconSize);
 
-  drawText(c, story.tag, x + 28, y + 7, 2, story.accent, 1);
-  let lineY = y + 27;
-  for (const line of story.lines.slice(0, 2)) {
-    drawText(c, line, x + 28, lineY, 3, PAPER);
-    lineY += 26;
+  drawText(c, story.tag, x + 22, y + 8, 2, story.accent, 1);
+  let lineY = y + 34;
+  for (const line of story.lines.slice(0, 3)) {
+    drawText(c, line, x + 22, lineY, 2, PAPER);
+    lineY += 19;
   }
 }
 
@@ -634,16 +646,16 @@ function drawPicture(): Canvas {
   drawHeader(c);
 
   const leadTop = 118;
-  const leadHeight = 116;
+  const leadHeight = 128;
   drawLead(c, leadTop, leadHeight);
 
   const gridTop = leadTop + leadHeight + 8;
   const gap = 6;
-  const cardWidth = (SIZE - MARGIN * 2 - gap) / 2;
-  const cardHeight = 88;
+  const cardWidth = (SIZE - MARGIN * 2 - gap * 2) / 3;
+  const cardHeight = 116;
   STORIES.forEach((story, i) => {
-    const column = i % 2;
-    const row = Math.floor(i / 2);
+    const column = i % 3;
+    const row = Math.floor(i / 3);
     drawCard(c, story, MARGIN + column * (cardWidth + gap), gridTop + row * (cardHeight + gap), cardWidth, cardHeight);
   });
 
